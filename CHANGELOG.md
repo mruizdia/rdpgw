@@ -15,6 +15,10 @@ Read [UPGRADING.md](UPGRADING.md) before you upgrade to a new major or minor rel
   The configuration reference (`docs/configuration.md`) is generated from the code.
 - The NTLM documentation says that Microsoft deprecated NTLM. rdpgw keeps NTLM for clients that cannot use Kerberos.
 
+### Fixed
+
+- Settings written in the `Client.Defaults` RDP template are kept in the generated file even when they equal rdpgw's built-in default. (#131)
+
 ## [3.1.5] - 2026-12-14
 
 ### Fixed
