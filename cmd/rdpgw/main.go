@@ -104,6 +104,8 @@ func main() {
 	security.QuerySigningKey = []byte(conf.Security.QueryTokenSigningKey)
 	security.HostSelection = conf.Server.HostSelection
 	security.Hosts = conf.Server.Hosts
+	security.Destinations = security.NewDestinationPolicy(
+		conf.Server.AllowedDestinationPorts, conf.Server.AllowPrivateDestinations)
 
 	// init session store
 	web.InitStore([]byte(conf.Server.SessionKey),
@@ -211,6 +213,10 @@ func main() {
 		TokenAuth:     conf.Caps.TokenAuth,
 		ReceiveBuf:    conf.Server.ReceiveBuf,
 		SendBuf:       conf.Server.SendBuf,
+	}
+
+	if conf.Server.HostSelection == "any" {
+		gw.Dial = security.Destinations.Dial
 	}
 
 	if conf.Caps.TokenAuth {
